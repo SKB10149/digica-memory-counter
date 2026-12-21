@@ -380,6 +380,10 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  $('#fa').onclick=()=>start('a'); $('#fb').onclick=()=>start('b'); $('#fj').onclick=()=>jOpen();
  $('#auto').onchange=e=>{st.auto=e.target.checked;save()};
  // オフライン対応（ホーム画面に追加したとき用）
+ // iPhoneのホーム画面アプリ（iOS 26）は横向きで表示の高さが足りなくなる不具合があるため、画面の実寸で高さを決める
+ const fitIOS=()=>{if(navigator.standalone!==true)return;const r=document.getElementById('root'),sw=screen.width,sh=screen.height,land=innerWidth>innerHeight;
+  r.style.bottom='auto';r.style.height=(land?Math.min(sw,sh):Math.max(sw,sh))+'px'};
+ fitIOS();addEventListener('resize',fitIOS);addEventListener('orientationchange',()=>setTimeout(fitIOS,300));
  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  window.claude?.hot?.snapshot?.(()=>st);
  const boot=d=>{load(d);render()};
