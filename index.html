@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>デジカ メモリーカウンター</title>
-<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。プレイヤーごとにアイコン画像と自分の名前を設定でき、リセットボタンを押すと、アプリ内のじゃんけんで先攻を決めて対戦をやり直せる。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
+<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。プレイヤーごとにアイコン画像と自分の名前を設定でき、リセットボタンで対戦をやり直せ、リセット時に先攻・後攻を選ぶか、アプリ内のじゃんけんで決められる。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,6 +80,10 @@ button:active{transform:scale(.96)}
 .first{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .help{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #2c3440;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:800}
 .first .fj{grid-column:1/3}
+#pk{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+#pk.open{display:flex}
+#pk .box{background:var(--panel);border-radius:18px;padding:22px;max-width:360px;width:100%;display:grid;gap:12px}
+#pk h2{margin:0;font-size:20px}
 #jk{position:absolute;inset:0;z-index:10;background:#0b0d10;display:none;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
 #jk.open{display:grid}
 .jh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -135,7 +139,15 @@ button:active{transform:scale(.96)}
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver2.0</div>
+<div id="ver">Ver2.1</div>
+<div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkh">
+ <div class="box">
+  <h2 id="pkh">リセット：あなたは先攻？後攻？</h2>
+  <div class="sub">メモリー0・1ターン目からやり直します</div>
+  <div class="first"><button class="fa" id="pka">先攻</button><button class="fb" id="pkb">後攻</button><button class="fj" id="pkj">じゃんけん</button></div>
+  <button id="pkx">キャンセル</button>
+ </div>
+</div>
 <div id="jk" role="dialog" aria-modal="true" aria-label="じゃんけんで先攻を決める">
  <div class="jh jt"><div class="hand" data-h="b">？</div><div class="jr" data-r="b"></div></div>
  <div class="jmid"><div id="jmsg">じゃんけん…</div><div class="jbtn"><button id="jgo" disabled>この結果で始める</button><button id="jre">もう一度</button><button id="jx">やめる</button></div></div>
@@ -154,7 +166,7 @@ button:active{transform:scale(.96)}
   <input type="file" id="file" accept="image/*" hidden>
   <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver2.0</div>
+  <div class="sub">デジカ メモリーカウンター Ver2.1</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
@@ -255,7 +267,11 @@ button:active{transform:scale(.96)}
  const jOpen=()=>{dlg.classList.remove('open');jk.classList.add('open');jPlay()};
  const jClose=()=>{clearInterval(jTimer);clearTimeout(jTimer);jk.classList.remove('open')};
  // リセット: メモリー0・1ターン目に戻し、じゃんけんで先攻を決めてやり直す(戻すで取り消せる)
- $('#reset').onclick=jOpen;
+ // リセット: 先攻・後攻・じゃんけん・キャンセルを選ぶ
+ const pk=$('#pk');
+ $('#reset').onclick=()=>pk.classList.add('open');
+ const pick=t=>{hist.push({...st});st.m=0;st.tn=1;st.turn=st.first=t;pk.classList.remove('open');render()};
+ $('#pka').onclick=()=>pick('a'); $('#pkb').onclick=()=>pick('b'); $('#pkx').onclick=()=>pk.classList.remove('open'); $('#pkj').onclick=()=>{pk.classList.remove('open');jOpen()};
  $('#jre').onclick=jPlay; $('#jx').onclick=jClose;
  jgo.onclick=()=>{if(!jWin)return;hist.push({...st});st.m=0;st.tn=1;st.turn=st.first=jWin;jClose();render()};
  // プレイヤー設定
