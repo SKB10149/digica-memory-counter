@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>使い方と更新履歴</title>
+<meta name="claude:search" content="デジカ メモリーカウンターの説明書。ホーム画面への追加方法、画面の見方、数字ボタンと＋－・パス・ターン終了などの操作、横向き表示、バージョンごとの更新履歴をまとめたページ。">
+<meta name="theme-color" content="#111418">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111418;--panel:#1a1f26;--line:#2c3440;--ink:#f2f4f7;--dim:#9aa3b1;--a:#ff6a3d;--b:#2f8cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "M PLUS 1",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:2;background:#0b0d10;border-bottom:1px solid var(--line);
+ padding:max(10px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+header a.back{color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+header .ver{margin-left:auto;color:var(--dim);font-size:14px}
+main{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 48px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:8px 0 6px}
+.lead{color:var(--dim);margin:0 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+nav a{color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+h2{font-size:22px;margin:36px 0 12px;padding-top:4px;border-top:2px solid var(--line)}
+h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%);margin-right:10px;vertical-align:2px}
+ol,ul{padding-left:1.3em;margin:8px 0}
+li{margin:6px 0}
+.ops{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.k{display:inline-block;font-weight:800;border:2px solid var(--line);border-radius:10px;padding:2px 10px;text-align:center;white-space:nowrap}
+.k.o{border-color:var(--a);color:var(--a)}
+.note{background:#0b0d10;border-left:4px solid var(--a);border-radius:8px;padding:10px 14px;color:var(--dim);margin:12px 0}
+.log{display:grid;gap:12px}
+.rel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rel h3{margin:0 0 4px;font-size:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rel h3 small{color:var(--dim);font-weight:500;font-size:14px}
+.rel.new{border-color:var(--a)}
+.rel ul{margin:4px 0 0}
+.tag{font-size:12px;font-weight:800;background:var(--a);color:#fff;border-radius:99px;padding:1px 8px}
+@media(max-width:480px){.op{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<header><a class="back" href="./">← アプリに戻る</a><span class="ver" id="ver">Ver1.8</span></header>
+<main>
+<h1>使い方と更新履歴</h1>
+<p class="lead">デジカ メモリーカウンターは、スマホやiPadを1台、対戦相手との間に置いて使うメモリーカウンターです。電波がなくても動きます。</p>
+<nav><a href="#install">はじめに</a><a href="#screen">画面の見方</a><a href="#ops">操作</a><a href="#rules">ターンの決まり</a><a href="#land">横向き</a><a href="#log">更新履歴</a></nav>
+
+<h2 id="install">はじめに（ホーム画面に追加）</h2>
+<ol>
+ <li>iPhone・iPadの <b>Safari</b> でアプリのページを開きます。</li>
+ <li>共有ボタン（□に↑）→「ホーム画面に追加」→「追加」を押します。</li>
+ <li>ホーム画面のアイコンから起動すると、全画面のアプリとして使えます。一度開いておけば機内モードでも動きます。</li>
+</ol>
+<div class="note">新しいバージョンにしたいときは、アプリを一度閉じて開き直してください。それでも変わらないときは、もう一度開き直すと反映されます。</div>
+
+<h2 id="screen">画面の見方</h2>
+<ul>
+ <li><b>下半分が自分、上半分が相手</b>です。上半分は相手が読めるように逆さに表示されます。自分の色はオレンジ、相手の色は青です。</li>
+ <li><b>中央のゲージ</b>が今のメモリーです。0から自分側（オレンジ）と相手側（青）にそれぞれ10まであります。</li>
+ <li>ターンを持っている側の画面が色付きで光り、「あなたのターン」と「〇ターン目」が表示されます。</li>
+ <li>大きな数字は、自分から見たメモリーです。メモリーが相手側にあるときは「相手側にあります」と表示されます。</li>
+</ul>
+
+<h2 id="ops">操作</h2>
+<div class="ops">
+ <div class="op"><span class="k">1〜9</span><div>動かしたい数を選びます。選ばないときは1です。</div></div>
+ <div class="op"><span class="k o">−3 / ＋3</span><div>選んだ数だけメモリーを動かします。「−」はメモリーを使う（相手側へ動く）、「＋」はメモリーが増える（自分側へ動く）です。押したあとは数が1に戻ります。</div></div>
+ <div class="op"><span class="k">ゲージ</span><div>中央のゲージの数字をタップすると、そこへ直接メモリーを合わせられます。どちらのターンでも使えるので、押し間違いを直すときに便利です。</div></div>
+ <div class="op"><span class="k o">ターン終了</span><div>メモリーが相手側にあるときだけ押せます。メモリーはそのままでターンが相手に移ります。</div></div>
+ <div class="op"><span class="k">パス</span><div>メモリーを相手側の3にして、ターンを相手に渡します。</div></div>
+ <div class="op"><span class="k">戻す</span><div>直前の操作を1つ取り消します。続けて押すと、さらに前に戻れます。</div></div>
+ <div class="op"><span class="k">設定</span><div>先攻を選んで新しい対戦を始めます（メモリー0、1ターン目から）。自動ターン交代のオン・オフもここで切り替えます。</div></div>
+</div>
+
+<h2 id="rules">ターンの決まり</h2>
+<ul>
+ <li><b>自動ターン交代（最初はオン）</b>：メモリーが相手側に移った時点で、自動でターンが相手に移ります。</li>
+ <li>相手のターン中は、自分側の数字・＋－・パス・ターン終了は薄くなって押せません。</li>
+ <li>自動ターン交代をオフにしたときは、メモリーが相手側にある状態で「ターン終了」を押してターンを渡します。</li>
+ <li>ターンが移るたびに「〇ターン目」が1つ増えます。</li>
+</ul>
+
+<h2 id="land">横向きで使う</h2>
+<p>端末を横にすると、横向き専用の画面になります。2人が長い辺を挟んで向かい合う置き方で、ゲージは真ん中に横一列に並びます。数字ボタンは5個×2段になります。</p>
+
+<h2 id="log">更新履歴</h2>
+<div class="log">
+ <div class="rel new"><h3>Ver1.8 <small>2026年12月21日</small><span class="tag">最新</span></h3><ul>
+  <li>この説明書ページを追加しました。設定画面から開けます。</li></ul></div>
+ <div class="rel"><h3>Ver1.7 <small>2026年12月21日</small></h3><ul>
+  <li>相手のターン中は、自分側の数字・＋－・パス・ターン終了を押せないようにしました。</li></ul></div>
+ <div class="rel"><h3>Ver1.6 <small>2026年12月21日</small></h3><ul>
+  <li>ルールどおり、メモリーが相手側にあるときだけ「ターン終了」を押せるようにしました。</li>
+  <li>Ver1.5の「パス扱い」はやめました。</li></ul></div>
+ <div class="rel"><h3>Ver1.5 <small>2026年12月21日</small></h3><ul>
+  <li>自分側にメモリーがある状態で「ターン終了」を押すと、パス扱いになるようにしました（Ver1.6で変更）。</li></ul></div>
+ <div class="rel"><h3>Ver1.4 <small>2026年12月21日</small></h3><ul>
+  <li>「戻す」「設定」ボタンを自分の数字の下に移し、他のボタンと重ならないようにしました。</li>
+  <li>ホーム画面から開いたとき、画面の下に黒い帯が出ないようにしました。</li></ul></div>
+ <div class="rel"><h3>Ver1.3 <small>2026年12月21日</small></h3><ul>
+  <li>ホーム画面に追加するときの名前を「DigicaMemoryCounter」にしました。</li></ul></div>
+ <div class="rel"><h3>Ver1.2 <small>2026年12月21日</small></h3><ul>
+  <li>横向き専用の画面を追加しました。</li>
+  <li>「〇ターン目」を表示するようにしました。</li>
+  <li>バージョンを表示するようにしました。</li></ul></div>
+ <div class="rel"><h3>Ver1.1以前 <small>2026年12月16日〜21日</small></h3><ul>
+  <li>メモリーゲージ、ターン表示、自動ターン交代、パス、ターン終了、戻す、先攻選択。</li>
+  <li>1〜9の数を選んでから＋－で動かす操作。</li>
+  <li>ホーム画面への追加とオフライン対応。</li></ul></div>
+</div>
+</main>
+</body>
+</html>

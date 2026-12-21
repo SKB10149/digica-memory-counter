@@ -68,6 +68,7 @@ button:active{transform:scale(.96)}
 #dlg label{display:flex;align-items:center;gap:10px;min-height:44px}
 #dlg input{width:22px;height:22px}
 .first{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #2c3440;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:800}
 .first .fa{border-color:var(--a)}.first .fb{border-color:var(--b)}
 /* 横向き: 2人が長い辺を挟んで使う。ゲージは中央に横一列 */
 @media(orientation:landscape){
@@ -108,14 +109,15 @@ button:active{transform:scale(.96)}
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver1.7</div>
+<div id="ver">Ver1.8</div>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh">
  <div class="box">
   <h2 id="dlgh">新しい対戦</h2>
   <div class="sub">先攻を選ぶとメモリー0からスタートします</div>
   <div class="first"><button class="fa" id="fa">自分が先攻</button><button class="fb" id="fb">相手が先攻</button></div>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver1.7</div>
+  <div class="sub">デジカ メモリーカウンター Ver1.8</div>
+  <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
 </div>
