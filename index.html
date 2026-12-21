@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>デジカ メモリーカウンター</title>
-<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にしても縦向きの表示を保つ。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
+<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,10 +19,6 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 #root{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh}
-#root.rot{width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0}
-#root.r90{transform:translateX(100vw) rotate(90deg)}
-#root.r270{transform:translateY(100vh) rotate(-90deg)}
-@supports(height:100dvh){#root.r90{transform:translateX(100dvw) rotate(90deg)}#root.r270{transform:translateY(100dvh) rotate(-90deg)}}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 "M PLUS 1",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,14vw,96px) minmax(0,1fr);grid-template-rows:1fr 1fr;
  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
@@ -38,13 +34,16 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "M PLUS 1",system-ui,sa
 .big{font-weight:800;font-size:clamp(56px,16vw,120px);line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
 .big.zero{color:var(--zero)}
 .sub{font-size:13px;color:var(--dim)}
+.tn{font-size:14px;font-weight:800;color:var(--dim);background:#0b0d10;border-radius:99px;padding:2px 12px}
+.on .tn{color:#fff;background:var(--c)}
+#ver{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:max(6px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--dim);z-index:3;pointer-events:none}
 button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid #2c3440;border-radius:14px;min-height:48px;min-width:48px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c,#fff);outline-offset:2px}
 button:active{transform:scale(.96)}
 .pm{display:flex;gap:10px}
 .pm button{width:clamp(64px,17vw,110px);height:clamp(52px,8vh,96px);font-size:clamp(24px,6.5vw,40px);font-weight:800}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:calc(clamp(64px,17vw,110px)*2 + 10px)}
-.keys button{height:clamp(40px,5.5vh,64px);min-height:40px;font-size:clamp(17px,4.5vw,26px);font-weight:800;padding:0;border-radius:10px}
+.keys button{height:clamp(40px,5.5vh,64px);min-height:40px;min-width:0;font-size:clamp(17px,4.5vw,26px);font-weight:800;padding:0;border-radius:10px}
 .keys .sel{background:var(--c);border-color:var(--c);color:#fff}
 .pm .minus{border-color:var(--c)}
 .pm2{display:flex;flex-direction:column;gap:6px;width:calc(clamp(64px,17vw,110px)*2 + 10px)}
@@ -69,6 +68,28 @@ button:active{transform:scale(.96)}
 #dlg input{width:22px;height:22px}
 .first{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .first .fa{border-color:var(--a)}.first .fb{border-color:var(--b)}
+/* 横向き: 2人が長い辺を挟んで使う。ゲージは中央に横一列 */
+@media(orientation:landscape){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(40px,10vh,64px) minmax(0,1fr)}
+ .half{grid-column:1;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+ #top{grid-row:1}#bot{grid-row:3}
+ .side{padding:6px 12px;gap:4px}
+ .side.r{grid-column:2;flex-direction:row;gap:10px}
+ .big{font-size:clamp(40px,14vh,96px)}
+ .turn{font-size:clamp(15px,4.5vh,26px)}
+ .sub{display:none}
+ .keys{grid-template-columns:repeat(5,1fr);width:clamp(200px,32vw,360px)}
+ .keys button{height:clamp(36px,12vh,64px);min-height:36px}
+ .pm{flex-direction:column;gap:6px}
+ .pm button{width:clamp(64px,10vw,110px);height:clamp(36px,12vh,64px);font-size:clamp(20px,6vh,34px)}
+ .pm2{width:clamp(90px,13vw,150px)}
+ .pass{height:clamp(36px,12vh,64px);min-height:36px}
+ #gauge{grid-column:1;grid-row:2;grid-template-rows:none;grid-template-columns:repeat(21,minmax(0,1fr));padding:4px 150px 4px 8px}
+ .cell{height:auto;width:100%;max-width:calc(10vh + 8px);font-size:clamp(11px,3.4vh,20px)}
+ .cell.cur{transform:scale(1.2)}
+ #menu{top:auto;bottom:auto;left:auto;right:max(8px,env(safe-area-inset-right,0px));top:50%}
+ #menu button{min-height:36px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -76,22 +97,24 @@ button:active{transform:scale(.96)}
 <div id="root">
 <div id="app">
  <div class="half" id="top">
-  <div class="side l"><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
+  <div class="side l"><div class="tn" data-tn>1ターン目</div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div class="half" id="bot">
-  <div class="side l"><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div></div>
+  <div class="side l"><div class="tn" data-tn>1ターン目</div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
 <div id="menu"><button id="undo">戻す</button><button id="set">設定</button></div>
+<div id="ver">Ver1.2</div>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh">
  <div class="box">
   <h2 id="dlgh">新しい対戦</h2>
   <div class="sub">先攻を選ぶとメモリー0からスタートします</div>
   <div class="first"><button class="fa" id="fa">自分が先攻</button><button class="fb" id="fb">相手が先攻</button></div>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
+  <div class="sub">デジカ メモリーカウンター Ver1.2</div>
   <button id="close">閉じる</button>
  </div>
 </div>
@@ -100,7 +123,7 @@ button:active{transform:scale(.96)}
 {
  // m: 正=自分(下)側, 負=相手(上)側。turn: 'a'=自分, 'b'=相手
  const KEY='digica-counter-v1';
- let st={m:0,turn:'a',auto:true}, hist=[];
+ let st={m:0,turn:'a',auto:true,tn:1}, hist=[];
  const load=d=>{if(d&&typeof d.m==='number')st={...st,...d}};
  try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -117,8 +140,10 @@ button:active{transform:scale(.96)}
  function setM(v,turnOverride){
   hist.push({...st}); if(hist.length>100)hist.shift();
   st.m=clamp(v);
+  const was=st.turn;
   if(turnOverride)st.turn=turnOverride;
   else if(st.auto){if(st.turn==='a'&&st.m<0)st.turn='b';else if(st.turn==='b'&&st.m>0)st.turn='a'}
+  if(st.turn!==was)st.tn++;
   render();
  }
  function render(){
@@ -127,6 +152,7 @@ button:active{transform:scale(.96)}
   for(const [el,v,who] of [[bot,mine,'a'],[top,theirs,'b']]){
    el.classList.toggle('on',st.turn===who);
    el.querySelector('[data-t]').textContent=st.turn===who?'あなたのターン':'相手のターン';
+   el.querySelector('[data-tn]').textContent=st.tn+'ターン目';
    const n=el.querySelector('[data-n]');
    n.textContent=Math.abs(v); n.classList.toggle('zero',v===0);
    n.style.color=v<0?(who==='a'?'var(--b)':'var(--a)'):'';
@@ -143,7 +169,7 @@ button:active{transform:scale(.96)}
    if(k){amt[who]=+k.dataset.k;return paintAmt(el,who)}
    const d=e.target.closest('[data-d]');
    if(d){const n=amt[who];amt[who]=1;paintAmt(el,who);return setM(st.m+sign*(+d.dataset.d)*n)}
-   if(e.target.closest('[data-end]')){hist.push({...st});st.turn=who==='a'?'b':'a';return render()}
+   if(e.target.closest('[data-end]')){hist.push({...st});const t=who==='a'?'b':'a';if(st.turn!==t)st.tn++;st.turn=t;return render()}
    if(e.target.closest('[data-pass]'))setM(-sign*3,who==='a'?'b':'a');
   });
  }
@@ -151,20 +177,9 @@ button:active{transform:scale(.96)}
  const dlg=$('#dlg');
  $('#set').onclick=()=>dlg.classList.add('open');
  $('#close').onclick=()=>dlg.classList.remove('open');
- const start=t=>{hist.push({...st});st.m=0;st.turn=t;dlg.classList.remove('open');render()};
+ const start=t=>{hist.push({...st});st.m=0;st.turn=t;st.tn=1;dlg.classList.remove('open');render()};
  $('#fa').onclick=()=>start('a'); $('#fb').onclick=()=>start('b');
  $('#auto').onchange=e=>{st.auto=e.target.checked;save()};
- // 縦固定: 端末が横向きになったら画面全体を90度回して縦のまま見せる
- const root=$('#root');
- const orient=()=>{
-  const land=innerWidth>innerHeight;
-  let a=(screen.orientation&&screen.orientation.angle)??window.orientation??90;
-  a=((a%360)+360)%360;
-  root.classList.toggle('rot',land);
-  root.classList.toggle('r90',land&&a!==90);
-  root.classList.toggle('r270',land&&a===90);
- };
- addEventListener('resize',orient); screen.orientation?.addEventListener?.('change',orient); orient();
  // オフライン対応（ホーム画面に追加したとき用）
  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  window.claude?.hot?.snapshot?.(()=>st);
