@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>デジカ メモリーカウンター</title>
-<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。プレイヤーごとにアイコン画像と自分の名前を設定でき、リセットボタンで対戦をやり直せ、リセット時に先攻・後攻を選ぶか、アプリ内のじゃんけんで決められる。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
+<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。プレイヤーごとにアイコン画像と自分の名前を設定でき、リセットボタンで対戦をやり直せ、リセット時に先攻・後攻を選ぶか、アプリ内のじゃんけんで決められる。表示は標準・ドット・液晶ゲーム機風（7セグ数字）の3種類から選べる。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,12 @@
 <meta name="apple-mobile-web-app-title" content="DigicaMemoryCounter">
 <meta name="theme-color" content="#111418">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;800&display=swap" rel="stylesheet">
+<script>
+// 液晶モードのフォント(fonts.css)は液晶モードのときだけ読み込む
+window.lcdFonts=()=>{if(!document.getElementById("lcdf")){const l=document.createElement("link");l.id="lcdf";l.rel="stylesheet";l.href="fonts.css";document.head.appendChild(l)}};
+try{const f=(JSON.parse(localStorage.getItem("digica-profile-v1"))||{}).font;if(f){document.documentElement.classList.add(f);if(f==="lcd")lcdFonts()}}catch(e){}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111418;--panel:#1a1f26;--ink:#f2f4f7;--dim:#8a94a3;--a:#ff6a3d;--b:#2f8cff;--zero:#e8e8e8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -84,6 +89,33 @@ button:active{transform:scale(.96)}
 #pk.open{display:flex}
 #pk .box{background:var(--panel);border-radius:18px;padding:22px;max-width:360px;width:100%;display:grid;gap:12px}
 #pk h2{margin:0;font-size:20px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dlg .seg2 label{border:2px solid #2c3440;border-radius:12px;padding:0 10px;font-weight:800;font-size:14px;gap:6px}
+#dlg .seg2 label:has(input:checked){border-color:var(--a);color:var(--a)}
+.dotl{font-family:"DotGothic16",monospace}
+.lcdl{font-family:"PixelMplus12",monospace}
+.seg2:has(.lcdl){grid-template-columns:repeat(3,1fr)}
+/* 液晶モード: 携帯ゲーム機の液晶画面風。文字はPixelMplus、数字は7セグ(DSEG7) */
+html.lcd{--bg:#aab79a;--panel:#c3cfb2;--ink:#1d2618;--dim:#55634a;--a:#8a3517;--b:#1f4c7a;--zero:#1d2618}
+html.lcd body,html.lcd button,html.lcd input{font-family:"PixelMplus12",monospace;font-synthesis:none}
+html.lcd .big,html.lcd .cell span,html.lcd .keys button,html.lcd .hand{font-family:"DSEG7","PixelMplus12",monospace;font-weight:400}
+html.lcd .big{font-size:clamp(44px,13vw,100px)}
+@media(orientation:landscape){html.lcd .big{font-size:clamp(30px,10vh,90px)}}
+.seg2:has(.lcdl) label{padding:0 6px!important;gap:4px!important;white-space:nowrap}
+html.lcd body{background-image:repeating-linear-gradient(0deg,#0000 0 2px,#1d26180d 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#1d26180d 2px 3px)}
+html.lcd #gauge{background:#98a687}
+html.lcd button,html.lcd .cell{border-color:#7f8d70}
+html.lcd .cell.sa{border-color:var(--a)}html.lcd .cell.sb{border-color:var(--b)}html.lcd .cell.z{border-color:var(--ink)}
+html.lcd .cell.cur.z{background:var(--ink)}
+html.lcd .tn{background:var(--panel)}
+html.lcd #menu button{background:var(--panel)}
+html.lcd .half.on{background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+html.lcd #jk{background:var(--bg)}
+html.lcd #dlg input[type=text]{background:var(--bg);border-color:#7f8d70}
+html.lcd #dlg,html.lcd #pk{background:#1d261899}
+/* ドットフォント */
+html.dot body,html.dot button,html.dot input{font-family:"DotGothic16","M PLUS 1",monospace;font-synthesis:none}
+html.dot .big,html.dot .hand{letter-spacing:.02em}
 #jk{position:absolute;inset:0;z-index:10;background:#0b0d10;display:none;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
 #jk.open{display:grid}
 .jh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -139,7 +171,7 @@ button:active{transform:scale(.96)}
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver2.2</div>
+<div id="ver">Ver2.4</div>
 <div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkh">
  <div class="box">
   <h2 id="pkh">リセット：あなたは先攻？後攻？</h2>
@@ -164,9 +196,11 @@ button:active{transform:scale(.96)}
   <div class="pic"><span class="av" id="ava"></span><span>自分のアイコン</span><button id="pa">画像を選ぶ</button><button id="xa" aria-label="自分のアイコンを消す">消す</button></div>
   <div class="pic"><span class="av b" id="avb"></span><span>相手のアイコン</span><button id="pb">画像を選ぶ</button><button id="xb" aria-label="相手のアイコンを消す">消す</button></div>
   <input type="file" id="file" accept="image/*" hidden>
+  <h2>表示</h2>
+  <div class="seg2" role="radiogroup" aria-label="フォント"><label><input type="radio" name="font" value="" id="fn">標準</label><label class="dotl"><input type="radio" name="font" value="dot" id="fd">ドット</label><label class="lcdl"><input type="radio" name="font" value="lcd" id="fl">液晶</label></div>
   <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver2.2</div>
+  <div class="sub">デジカ メモリーカウンター Ver2.4</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
@@ -276,7 +310,7 @@ button:active{transform:scale(.96)}
  jgo.onclick=()=>{if(!jWin)return;hist.push({...st});st.m=0;st.tn=1;st.turn=st.first=jWin;jClose();render()};
  // プレイヤー設定
  const pname=$('#pname'), file=$('#file'); let target='a';
- const paintSet=()=>{pname.value=prof.name;paintAv($('#ava'),prof.a,(prof.name||'自').slice(0,1));paintAv($('#avb'),prof.b,'相')};
+ const paintSet=()=>{pname.value=prof.name;$(prof.font==='dot'?'#fd':prof.font==='lcd'?'#fl':'#fn').checked=true;paintAv($('#ava'),prof.a,(prof.name||'自').slice(0,1));paintAv($('#avb'),prof.b,'相')};
  pname.oninput=()=>{prof.name=pname.value.trim();saveProf();paintSet();render()};
  $('#pa').onclick=()=>{target='a';file.click()}; $('#pb').onclick=()=>{target='b';file.click()};
  $('#xa').onclick=()=>{prof.a='';saveProf();paintSet();render()}; $('#xb').onclick=()=>{prof.b='';saveProf();paintSet();render()};
@@ -294,6 +328,8 @@ button:active{transform:scale(.96)}
   img.onerror=()=>URL.revokeObjectURL(url);
   img.src=url;
  };
+ // フォント切り替え(端末に保存)
+ for(const r of document.querySelectorAll('input[name=font]'))r.onchange=()=>{prof.font=r.value;saveProf();const h=document.documentElement.classList;h.toggle('dot',r.value==='dot');h.toggle('lcd',r.value==='lcd');if(r.value==='lcd')window.lcdFonts();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=r.value==='lcd'?'#aab79a':'#111418'};
  $('#undo').onclick=()=>{if(hist.length){st=hist.pop();render()}};
  const dlg=$('#dlg');
  $('#set').onclick=()=>{paintSet();dlg.classList.add('open')};
