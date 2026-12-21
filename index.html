@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>デジカ メモリーカウンター</title>
-<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか±ボタンでメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にしても縦向きの表示を保つ。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
+<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にしても縦向きの表示を保つ。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "M PLUS 1",system-ui,sa
 #bot{grid-row:2}
 .half.on{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
 #top{--c:var(--b)}#bot{--c:var(--a)}
-.side{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:12px}
+.side{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:8px 12px}
 .side.l{grid-column:1}.side.r{grid-column:3}
 .turn{font-weight:800;font-size:clamp(18px,4.5vw,30px);color:var(--dim);text-align:center;line-height:1.1}
 .on .turn{color:var(--c)}
@@ -42,10 +42,13 @@ button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid #2
 button:focus-visible{outline:3px solid var(--c,#fff);outline-offset:2px}
 button:active{transform:scale(.96)}
 .pm{display:flex;gap:10px}
-.pm button{width:clamp(64px,17vw,110px);height:clamp(64px,17vw,110px);font-size:clamp(26px,7vw,44px);font-weight:800}
+.pm button{width:clamp(64px,17vw,110px);height:clamp(52px,8vh,96px);font-size:clamp(24px,6.5vw,40px);font-weight:800}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:calc(clamp(64px,17vw,110px)*2 + 10px)}
+.keys button{height:clamp(40px,5.5vh,64px);min-height:40px;font-size:clamp(17px,4.5vw,26px);font-weight:800;padding:0;border-radius:10px}
+.keys .sel{background:var(--c);border-color:var(--c);color:#fff}
 .pm .minus{border-color:var(--c)}
-.pm2{display:flex;flex-direction:column;gap:8px;width:calc(clamp(64px,17vw,110px)*2 + 10px)}
-.pass{flex:1;padding:0 6px;font-size:clamp(13px,3.6vw,17px);font-weight:800;white-space:nowrap;height:48px;width:100%}
+.pm2{display:flex;flex-direction:column;gap:6px;width:calc(clamp(64px,17vw,110px)*2 + 10px)}
+.pass{flex:1;padding:0 6px;font-size:clamp(13px,3.6vw,17px);font-weight:800;white-space:nowrap;height:44px;min-height:44px;width:100%}
 .on [data-end]{border-color:var(--c);color:var(--c)}
 #gauge{grid-column:2;grid-row:1/3;display:grid;grid-template-rows:repeat(21,minmax(0,1fr));gap:3px;padding:8px 6px;z-index:2;background:#0b0d10}
 .cell{display:flex;align-items:center;justify-content:center;border-radius:50%;aspect-ratio:1;max-height:100%;margin:auto;height:100%;
@@ -74,11 +77,11 @@ button:active{transform:scale(.96)}
 <div id="app">
  <div class="half" id="top">
   <div class="side l"><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
-  <div class="side r"><div class="pm"><button class="minus" data-d="-1" aria-label="メモリーを1使う">−</button><button data-d="1" aria-label="メモリーを1増やす">＋</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
+  <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div class="half" id="bot">
   <div class="side l"><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div></div>
-  <div class="side r"><div class="pm"><button class="minus" data-d="-1" aria-label="メモリーを1使う">−</button><button data-d="1" aria-label="メモリーを1増やす">＋</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
+  <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
@@ -104,6 +107,12 @@ button:active{transform:scale(.96)}
  const $=s=>document.querySelector(s);
  const g=$('#gauge'), top=$('#top'), bot=$('#bot');
  g.innerHTML=Array.from({length:21},(_,i)=>{const m=i-10;const c=m>0?'sa':m<0?'sb':'z';return `<button class="cell ${c}" data-m="${m}" aria-label="${m===0?'0':(m>0?'自分側':'相手側')+Math.abs(m)}"><span>${Math.abs(m)}</span></button>`}).join('');
+ const amt={a:1,b:1};
+ const paintAmt=(el,who)=>{
+  for(const b of el.querySelectorAll('[data-k]'))b.classList.toggle('sel',+b.dataset.k===amt[who]);
+  el.querySelector('[data-d="-1"]').textContent='−'+amt[who];
+  el.querySelector('[data-d="1"]').textContent='＋'+amt[who];
+ };
  const clamp=v=>Math.max(-10,Math.min(10,v));
  function setM(v,turnOverride){
   hist.push({...st}); if(hist.length>100)hist.shift();
@@ -129,8 +138,11 @@ button:active{transform:scale(.96)}
  g.addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)setM(+b.dataset.m)});
  for(const [el,sign,who] of [[bot,1,'a'],[top,-1,'b']]){
   el.addEventListener('click',e=>{
+   // 数を選んでから＋－
+   const k=e.target.closest('[data-k]');
+   if(k){amt[who]=+k.dataset.k;return paintAmt(el,who)}
    const d=e.target.closest('[data-d]');
-   if(d)return setM(st.m+sign*(+d.dataset.d));
+   if(d){const n=amt[who];amt[who]=1;paintAmt(el,who);return setM(st.m+sign*(+d.dataset.d)*n)}
    if(e.target.closest('[data-end]')){hist.push({...st});st.turn=who==='a'?'b':'a';return render()}
    if(e.target.closest('[data-pass]'))setM(-sign*3,who==='a'?'b':'a');
   });
