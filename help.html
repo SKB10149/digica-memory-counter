@@ -42,11 +42,11 @@ li{margin:6px 0}
 </style>
 </head>
 <body>
-<header><a class="back" href="./">← アプリに戻る</a><span class="ver" id="ver">Ver1.8</span></header>
+<header><a class="back" href="./">← アプリに戻る</a><span class="ver" id="ver">Ver1.9</span></header>
 <main>
 <h1>使い方と更新履歴</h1>
 <p class="lead">デジカ メモリーカウンターは、スマホやiPadを1台、対戦相手との間に置いて使うメモリーカウンターです。電波がなくても動きます。</p>
-<nav><a href="#install">はじめに</a><a href="#screen">画面の見方</a><a href="#ops">操作</a><a href="#rules">ターンの決まり</a><a href="#land">横向き</a><a href="#log">更新履歴</a></nav>
+<nav><a href="#install">はじめに</a><a href="#screen">画面の見方</a><a href="#ops">操作</a><a href="#player">名前とアイコン</a><a href="#rules">ターンの決まり</a><a href="#land">横向き</a><a href="#log">更新履歴</a></nav>
 
 <h2 id="install">はじめに（ホーム画面に追加）</h2>
 <ol>
@@ -72,8 +72,16 @@ li{margin:6px 0}
  <div class="op"><span class="k o">ターン終了</span><div>メモリーが相手側にあるときだけ押せます。メモリーはそのままでターンが相手に移ります。</div></div>
  <div class="op"><span class="k">パス</span><div>メモリーを相手側の3にして、ターンを相手に渡します。</div></div>
  <div class="op"><span class="k">戻す</span><div>直前の操作を1つ取り消します。続けて押すと、さらに前に戻れます。</div></div>
- <div class="op"><span class="k">設定</span><div>先攻を選んで新しい対戦を始めます（メモリー0、1ターン目から）。自動ターン交代のオン・オフもここで切り替えます。</div></div>
+ <div class="op"><span class="k">リセット</span><div>メモリー0・1ターン目に戻して、最初に選んだ先攻からやり直します。間違えて押したときは「戻す」で取り消せます。</div></div>
+ <div class="op"><span class="k">設定</span><div>先攻を選んで新しい対戦を始めます（メモリー0、1ターン目から）。自分の名前、自分と相手のアイコン画像、自動ターン交代のオン・オフもここで設定します。</div></div>
 </div>
+
+<h2 id="player">名前とアイコン</h2>
+<ul>
+ <li>設定画面の「自分の名前」に入れた名前が、自分側に表示されます。ターン表示も「〇〇のターン」になります。</li>
+ <li>「画像を選ぶ」で、自分と相手それぞれのアイコンに写真や画像を使えます。正方形に切り抜かれます。「消す」で元に戻ります。</li>
+ <li>名前とアイコンはこの端末に保存されるので、毎回設定し直す必要はありません。リセットや新しい対戦でも消えません。</li>
+</ul>
 
 <h2 id="rules">ターンの決まり</h2>
 <ul>
@@ -88,7 +96,12 @@ li{margin:6px 0}
 
 <h2 id="log">更新履歴</h2>
 <div class="log">
- <div class="rel new"><h3>Ver1.8 <small>2026年12月21日</small><span class="tag">最新</span></h3><ul>
+ <div class="rel new"><h3>Ver1.9 <small>2026年12月21日</small><span class="tag">最新</span></h3><ul>
+  <li>プレイヤーごとにアイコン画像を設定できるようにしました。</li>
+  <li>自分の名前を設定できるようにしました。</li>
+  <li>名前とアイコンは端末に保存され、次に開いたときもそのまま使われます。</li>
+  <li>「リセット」ボタンを追加しました。</li></ul></div>
+ <div class="rel"><h3>Ver1.8 <small>2026年12月21日</small></h3><ul>
   <li>この説明書ページを追加しました。設定画面から開けます。</li></ul></div>
  <div class="rel"><h3>Ver1.7 <small>2026年12月21日</small></h3><ul>
   <li>相手のターン中は、自分側の数字・＋－・パス・ターン終了を押せないようにしました。</li></ul></div>

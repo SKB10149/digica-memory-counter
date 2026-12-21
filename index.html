@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>デジカ メモリーカウンター</title>
-<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
+<meta name="claude:search" content="デジモンカードゲーム用のメモリーカウンター。スマホ1台を対戦相手と挟んで置き、中央の縦ゲージをタップするか、1〜9の数字を選んでから±ボタンを押してメモリーを動かす。メモリーが相手側に移ると自動でターンが交代し（ターン終了ボタンでも交代）、端末を横にすると、2人が長い辺を挟んで使う横向き専用の画面になる。何ターン目かも表示する。プレイヤーごとにアイコン画像と自分の名前を設定でき、リセットボタンで対戦をやり直せる。手番側の画面が色で光る。ダークな画面にオレンジと青の2色で両プレイヤーを表す。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,6 +36,15 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "M PLUS 1",system-ui,sa
 .sub{font-size:13px;color:var(--dim)}
 .tn{font-size:14px;font-weight:800;color:var(--dim);background:#0b0d10;border-radius:99px;padding:2px 12px}
 .on .tn{color:#fff;background:var(--c)}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--c,var(--a)) center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;border:2px solid #0b0d10}
+.av.b{--c:var(--b)}
+.nm{font-weight:800;font-size:15px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pic{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.pic button{padding:0 10px;font-size:14px;min-height:44px}
+#dlg h2{font-size:15px;color:var(--dim);margin:6px 0 -4px}
+#dlg label.col{flex-direction:column;align-items:stretch;gap:4px}
+#dlg input[type=text]{width:100%;height:44px;font:inherit;font-size:16px;color:var(--ink);background:#0b0d10;border:2px solid #2c3440;border-radius:12px;padding:0 12px}
 #ver{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:max(6px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--dim);z-index:3;pointer-events:none}
 button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid #2c3440;border-radius:14px;min-height:48px;min-width:48px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c,#fff);outline-offset:2px}
@@ -59,11 +68,12 @@ button:active{transform:scale(.96)}
 .cell.z{border-color:#888;color:var(--zero)}
 .cell.cur{color:#fff;transform:scale(1.35);border:none}
 .cell.cur.sa{background:var(--a)}.cell.cur.sb{background:var(--b)}.cell.cur.z{background:#666}
-#menu{display:flex;gap:8px;margin-top:10px}
-#menu button{min-height:44px;padding:0 14px;font-size:15px;background:#0b0d10}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;width:min(100%,180px)}
+#reset{grid-column:1/3;order:3}
+#menu button{min-height:44px;padding:0 12px;font-size:15px;background:#0b0d10}
 #dlg{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 #dlg.open{display:flex}
-#dlg .box{background:var(--panel);border-radius:18px;padding:22px;max-width:360px;width:100%;display:grid;gap:12px}
+#dlg .box{background:var(--panel);border-radius:18px;padding:22px;max-width:380px;width:100%;display:grid;gap:12px;max-height:100%;overflow-y:auto}
 #dlg h2{margin:0;font-size:20px}
 #dlg label{display:flex;align-items:center;gap:10px;min-height:44px}
 #dlg input{width:22px;height:22px}
@@ -89,7 +99,9 @@ button:active{transform:scale(.96)}
  #gauge{grid-column:1;grid-row:2;grid-template-rows:none;grid-template-columns:repeat(21,minmax(0,1fr));padding:4px 72px 4px 8px}
  .cell{height:auto;width:100%;max-width:calc(10vh + 8px);font-size:clamp(11px,3.4vh,20px)}
  .cell.cur{transform:scale(1.2)}
- #menu{margin-top:4px}
+ #menu{margin-top:4px;display:flex;width:auto}
+ #reset{order:0}
+ .who .av{width:30px;height:30px;font-size:14px}
  #menu button{min-height:38px}
  #ver{left:auto;bottom:auto;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
 }
@@ -100,23 +112,30 @@ button:active{transform:scale(.96)}
 <div id="root">
 <div id="app">
  <div class="half" id="top">
-  <div class="side l"><div class="tn" data-tn>1ターン目</div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
+  <div class="side l"><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div class="half" id="bot">
-  <div class="side l"><div class="tn" data-tn>1ターン目</div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="undo">戻す</button><button id="set">設定</button></div></div>
+  <div class="side l"><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="undo">戻す</button><button id="reset">リセット</button><button id="set">設定</button></div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver1.8</div>
+<div id="ver">Ver1.9</div>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh">
  <div class="box">
   <h2 id="dlgh">新しい対戦</h2>
   <div class="sub">先攻を選ぶとメモリー0からスタートします</div>
   <div class="first"><button class="fa" id="fa">自分が先攻</button><button class="fb" id="fb">相手が先攻</button></div>
+  <h2>プレイヤー</h2>
+  <div class="sub">ここで決めた名前とアイコンは端末に保存され、次からもそのまま使われます</div>
+  <label class="col" for="pname">自分の名前<input type="text" id="pname" maxlength="12" placeholder="あなた" autocomplete="off"></label>
+  <div class="pic"><span class="av" id="ava"></span><span>自分のアイコン</span><button id="pa">画像を選ぶ</button><button id="xa" aria-label="自分のアイコンを消す">消す</button></div>
+  <div class="pic"><span class="av b" id="avb"></span><span>相手のアイコン</span><button id="pb">画像を選ぶ</button><button id="xb" aria-label="相手のアイコンを消す">消す</button></div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver1.8</div>
+  <div class="sub">デジカ メモリーカウンター Ver1.9</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
@@ -130,6 +149,12 @@ button:active{transform:scale(.96)}
  const load=d=>{if(d&&typeof d.m==='number')st={...st,...d}};
  try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ // プレイヤー情報(名前・アイコン)は対戦とは別に保存し、リセットや新しい対戦でも消えない
+ const PKEY='digica-profile-v1';
+ let prof={name:'',a:'',b:''};
+ try{const d=JSON.parse(localStorage.getItem(PKEY));if(d)prof={...prof,...d}}catch(e){}
+ const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prof))}catch(e){}};
+ const paintAv=(el,img,txt)=>{el.style.backgroundImage=img?`url("${img}")`:'';el.textContent=img?'':txt};
  const $=s=>document.querySelector(s);
  const g=$('#gauge'), top=$('#top'), bot=$('#bot');
  g.innerHTML=Array.from({length:21},(_,i)=>{const m=i-10;const c=m>0?'sa':m<0?'sb':'z';return `<button class="cell ${c}" data-m="${m}" aria-label="${m===0?'0':(m>0?'自分側':'相手側')+Math.abs(m)}"><span>${Math.abs(m)}</span></button>`}).join('');
@@ -154,7 +179,11 @@ button:active{transform:scale(.96)}
   const mine=st.m, theirs=-st.m;
   for(const [el,v,who] of [[bot,mine,'a'],[top,theirs,'b']]){
    el.classList.toggle('on',st.turn===who);
-   el.querySelector('[data-t]').textContent=st.turn===who?'あなたのターン':'相手のターン';
+   // 名前は自分だけ。上半分(相手が読む側)では自分の名前で「〇〇のターン」と出す
+   const named=prof.name?prof.name+'のターン':'';
+   el.querySelector('[data-nm]').textContent=who==='a'?prof.name:'';
+   paintAv(el.querySelector('[data-av]'),prof[who],who==='a'?(prof.name||'自').slice(0,1):'相');
+   el.querySelector('[data-t]').textContent=who==='a'?(st.turn==='a'?(named||'あなたのターン'):'相手のターン'):(st.turn==='b'?'あなたのターン':(named||'相手のターン'));
    el.querySelector('[data-tn]').textContent=st.tn+'ターン目';
    // ルールどおり: メモリーが相手側(マイナス)のときだけターン終了できる
    // 自分のターンのときだけ数字・＋－・パス・ターン終了を押せる
@@ -181,11 +210,33 @@ button:active{transform:scale(.96)}
    if(e.target.closest('[data-pass]'))setM(-sign*3,who==='a'?'b':'a');
   });
  }
+ // リセット: メモリー0・1ターン目に戻し、最初の先攻から始め直す(戻すで取り消せる)
+ $('#reset').onclick=()=>{hist.push({...st});st.m=0;st.tn=1;st.turn=st.first||'a';render()};
+ // プレイヤー設定
+ const pname=$('#pname'), file=$('#file'); let target='a';
+ const paintSet=()=>{pname.value=prof.name;paintAv($('#ava'),prof.a,(prof.name||'自').slice(0,1));paintAv($('#avb'),prof.b,'相')};
+ pname.oninput=()=>{prof.name=pname.value.trim();saveProf();paintSet();render()};
+ $('#pa').onclick=()=>{target='a';file.click()}; $('#pb').onclick=()=>{target='b';file.click()};
+ $('#xa').onclick=()=>{prof.a='';saveProf();paintSet();render()}; $('#xb').onclick=()=>{prof.b='';saveProf();paintSet();render()};
+ file.onchange=()=>{
+  const f=file.files&&file.files[0]; file.value=''; if(!f)return;
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{
+   // 正方形に切り抜いて160pxに縮小して保存
+   const n=160,c=document.createElement('canvas');c.width=c.height=n;
+   const k=Math.min(img.width,img.height);
+   c.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,n,n);
+   URL.revokeObjectURL(url);
+   prof[target]=c.toDataURL('image/jpeg',.85);saveProf();paintSet();render();
+  };
+  img.onerror=()=>URL.revokeObjectURL(url);
+  img.src=url;
+ };
  $('#undo').onclick=()=>{if(hist.length){st=hist.pop();render()}};
  const dlg=$('#dlg');
- $('#set').onclick=()=>dlg.classList.add('open');
+ $('#set').onclick=()=>{paintSet();dlg.classList.add('open')};
  $('#close').onclick=()=>dlg.classList.remove('open');
- const start=t=>{hist.push({...st});st.m=0;st.turn=t;st.tn=1;dlg.classList.remove('open');render()};
+ const start=t=>{hist.push({...st});st.m=0;st.turn=t;st.first=t;st.tn=1;dlg.classList.remove('open');render()};
  $('#fa').onclick=()=>start('a'); $('#fb').onclick=()=>start('b');
  $('#auto').onchange=e=>{st.auto=e.target.checked;save()};
  // オフライン対応（ホーム画面に追加したとき用）
