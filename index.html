@@ -69,7 +69,7 @@ button:active{transform:scale(.96)}
  font-weight:800;font-size:clamp(12px,3.2vw,20px);border:2px solid #2c3440;color:var(--dim);background:transparent;padding:0;min-height:0;min-width:0}
 .cell.sa{border-color:color-mix(in srgb,var(--a) 45%,transparent)}
 .cell.sb{border-color:color-mix(in srgb,var(--b) 45%,transparent)}
-.cell.sb span{transform:rotate(180deg)}
+.cell.sb > span{transform:rotate(180deg)}
 .cell.z{border-color:#888;color:var(--zero)}
 .cell.cur{color:#fff;transform:scale(1.35);border:none}
 .cell.cur.sa{background:var(--a)}.cell.cur.sb{background:var(--b)}.cell.cur.z{background:#666}
@@ -96,22 +96,41 @@ button:active{transform:scale(.96)}
 .lcdl{font-family:"PixelMplus12",monospace}
 .seg2:has(.lcdl){grid-template-columns:repeat(3,1fr)}
 /* 液晶モード: 携帯ゲーム機の液晶画面風。文字はPixelMplus、数字は7セグ(DSEG7) */
-html.lcd{--bg:#aab79a;--panel:#c3cfb2;--ink:#1d2618;--dim:#55634a;--a:#8a3517;--b:#1f4c7a;--zero:#1d2618}
+html.lcd{--bg:#c4d66a;--panel:#d3e08e;--ink:#17220d;--dim:#56682c;--a:#7a2a0c;--b:#123a66;--zero:#17220d;--grid:#17220d14}
 html.lcd body,html.lcd button,html.lcd input{font-family:"PixelMplus12",monospace;font-synthesis:none}
-html.lcd .big,html.lcd .cell span,html.lcd .keys button,html.lcd .hand{font-family:"DSEG7","PixelMplus12",monospace;font-weight:400}
-html.lcd .big{font-size:clamp(44px,13vw,100px)}
-@media(orientation:landscape){html.lcd .big{font-size:clamp(30px,10vh,90px)}}
-.seg2:has(.lcdl) label{padding:0 6px!important;gap:4px!important;white-space:nowrap}
-html.lcd body{background-image:repeating-linear-gradient(0deg,#0000 0 2px,#1d26180d 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#1d26180d 2px 3px)}
-html.lcd #gauge{background:#98a687}
-html.lcd button,html.lcd .cell{border-color:#7f8d70}
+/* 数字もドット文字。液晶の影のように少しずらした薄い影を付ける */
+html.lcd .hand,html.lcd .pm button{font-family:"PixelMplus12",monospace;font-weight:700}
+.dm{display:grid;grid-template-columns:repeat(5,.16em);grid-auto-rows:.16em;gap:.03em;margin:0;flex:none}
+/* ドット数字は箱の真ん中に置く(文字の行の高さに引っぱられないよう flex で中央揃え) */
+html.lcd .big,html.lcd .cell > span,html.lcd .keys button{display:flex;align-items:center;justify-content:center;gap:.1em;line-height:0}
+html.lcd .cell > span{gap:.05em}
+.dm i{background:currentColor;opacity:.07}
+.dm i.on{opacity:1}
+.cell .dm{grid-template-columns:repeat(5,.13em);grid-auto-rows:.13em;gap:.02em}
+html.lcd .side.r .keys .sel:disabled{background:color-mix(in srgb,var(--c) 45%,transparent);color:#d9e59c}
+html.lcd body{text-shadow:2px 2px 0 #17220d22}
+html.lcd .big{font-size:clamp(40px,12vw,88px);line-height:1;padding:.08em 0;color:var(--ink)}
+@media(orientation:landscape){html.lcd .big{font-size:clamp(22px,8vh,70px)}}
+/* 黄緑のバックライト(上が明るい)と、画面全体のドットのマス目 */
+html.lcd #root{background:linear-gradient(180deg,#d9e59c,#b8cd55)}
+html.lcd #app{background:transparent}
+html.lcd #root::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;
+ background:repeating-linear-gradient(0deg,var(--grid) 0 1px,#0000 1px 4px),repeating-linear-gradient(90deg,var(--grid) 0 1px,#0000 1px 4px)}
+html.lcd .half{background:transparent}
+html.lcd #gauge{background:#17220d14}
+html.lcd button,html.lcd .cell{border-color:#17220d55;background:#ffffff1f}
 html.lcd .cell.sa{border-color:var(--a)}html.lcd .cell.sb{border-color:var(--b)}html.lcd .cell.z{border-color:var(--ink)}
 html.lcd .cell.cur.z{background:var(--ink)}
-html.lcd .tn{background:var(--panel)}
-html.lcd #menu button{background:var(--panel)}
-html.lcd .half.on{background:color-mix(in srgb,var(--c) 18%,var(--bg))}
-html.lcd #jk{background:var(--bg)}
-html.lcd #dlg input[type=text]{background:var(--bg);border-color:#7f8d70}
+html.lcd .cell.cur{text-shadow:none}
+html.lcd .keys .sel,html.lcd .tn,html.lcd .on .tn{text-shadow:none}
+html.lcd .tn{background:#17220d1a}
+html.lcd .on .tn{background:var(--c);color:#d9e59c}
+html.lcd .keys .sel{color:#d9e59c}
+html.lcd #menu button{background:#ffffff1f}
+html.lcd .half.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
+html.lcd #jk{background:linear-gradient(180deg,#d9e59c,#b8cd55)}
+html.lcd #dlg input[type=text]{background:#ffffff40;border-color:#17220d55}
+html.lcd #dlg .box,html.lcd #pk .box{background:var(--panel)}
 html.lcd #dlg,html.lcd #pk{background:#1d261899}
 /* ドットフォント */
 html.dot body,html.dot button,html.dot input{font-family:"DotGothic16","M PLUS 1",monospace;font-synthesis:none}
@@ -171,7 +190,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver2.4</div>
+<div id="ver">Ver2.9</div>
 <div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkh">
  <div class="box">
   <h2 id="pkh">リセット：あなたは先攻？後攻？</h2>
@@ -200,7 +219,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   <div class="seg2" role="radiogroup" aria-label="フォント"><label><input type="radio" name="font" value="" id="fn">標準</label><label class="dotl"><input type="radio" name="font" value="dot" id="fd">ドット</label><label class="lcdl"><input type="radio" name="font" value="lcd" id="fl">液晶</label></div>
   <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver2.4</div>
+  <div class="sub">デジカ メモリーカウンター Ver2.9</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
@@ -239,7 +258,16 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   if(st.turn!==was)st.tn++;
   render();
  }
+ // 液晶モードの数字は5×7のドットで描く(消えているドットも薄く見せる)
+ const GL={0:'11111100011000110001100011000111111',1:'01100001000010000100001000010001110',2:'11111000010000111111100001000011111',3:'11111000010000111111000010000111111',4:'10001100011000111111000010000100001',5:'11111100001000011111000010000111111',6:'11111100001000011111100011000111111',7:'11111100010000100001000010000100001',8:'11111100011000111111100011000111111',9:'11111100011000111111000010000111111'};
+ const dm=t=>[...t].map(c=>GL[c]?'<span class="dm">'+[...GL[c]].map(b=>b==='1'?'<i class="on"></i>':'<i></i>').join('')+'</span>':c).join('');
+ const digi=(el,t)=>{if(document.documentElement.classList.contains('lcd')){if(el.dataset.dm!==t){el.innerHTML=dm(t);el.dataset.dm=t}}else if(el.dataset.dm!==undefined||el.textContent!==t){el.textContent=t;delete el.dataset.dm}};
+ function paintDigits(){
+  for(const sp of g.querySelectorAll('.cell > span'))digi(sp,String(Math.abs(+sp.parentNode.dataset.m)));
+  for(const b of document.querySelectorAll('[data-k]'))digi(b,b.dataset.k);
+ }
  function render(){
+  paintDigits();
   for(const c of g.children)c.classList.toggle('cur',+c.dataset.m===st.m);
   const mine=st.m, theirs=-st.m;
   for(const [el,v,who] of [[bot,mine,'a'],[top,theirs,'b']]){
@@ -256,7 +284,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
    for(const b of el.querySelectorAll('[data-k],[data-d],[data-pass]'))b.disabled=!mine;
    el.querySelector('[data-end]').disabled=!mine||v>=0;
    const n=el.querySelector('[data-n]');
-   n.textContent=Math.abs(v); n.classList.toggle('zero',v===0);
+   digi(n,String(Math.abs(v))); n.setAttribute('aria-label',String(Math.abs(v))); n.classList.toggle('zero',v===0);
    n.style.color=v<0?(who==='a'?'var(--b)':'var(--a)'):'';
    el.querySelector('.sub').textContent=v<0?'相手側にあります':'あなたのメモリー';
   }
@@ -329,7 +357,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   img.src=url;
  };
  // フォント切り替え(端末に保存)
- for(const r of document.querySelectorAll('input[name=font]'))r.onchange=()=>{prof.font=r.value;saveProf();const h=document.documentElement.classList;h.toggle('dot',r.value==='dot');h.toggle('lcd',r.value==='lcd');if(r.value==='lcd')window.lcdFonts();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=r.value==='lcd'?'#aab79a':'#111418'};
+ for(const r of document.querySelectorAll('input[name=font]'))r.onchange=()=>{prof.font=r.value;saveProf();const h=document.documentElement.classList;h.toggle('dot',r.value==='dot');h.toggle('lcd',r.value==='lcd');if(r.value==='lcd')window.lcdFonts();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=r.value==='lcd'?'#c4d66a':'#111418';render()};
  $('#undo').onclick=()=>{if(hist.length){st=hist.pop();render()}};
  const dlg=$('#dlg');
  $('#set').onclick=()=>{paintSet();dlg.classList.add('open')};
