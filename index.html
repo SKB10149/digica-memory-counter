@@ -74,7 +74,11 @@ button:active{transform:scale(.96)}
 .cell.cur{color:#fff;transform:scale(1.35);border:none}
 .cell.cur.sa{background:var(--a)}.cell.cur.sb{background:var(--b)}.cell.cur.z{background:#666}
 #menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;width:min(100%,180px)}
-#reset{grid-column:1/3;order:3}
+#reset{grid-column:1/3}
+#tools{position:absolute;top:8px;right:max(8px,env(safe-area-inset-right,0px));display:flex;gap:8px;z-index:3}
+.ico{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#0b0d10}
+html.lcd .ico{background:#ffffff1f}
+#bot .side.r{padding-top:58px}
 #menu button{min-height:44px;padding:0 12px;font-size:15px;background:#0b0d10}
 #dlg{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 #dlg.open{display:flex}
@@ -100,13 +104,17 @@ html.lcd{--bg:#c4d66a;--panel:#d3e08e;--ink:#17220d;--dim:#56682c;--a:#7a2a0c;--
 html.lcd body,html.lcd button,html.lcd input{font-family:"PixelMplus12",monospace;font-synthesis:none}
 /* 数字もドット文字。液晶の影のように少しずらした薄い影を付ける */
 html.lcd .hand,html.lcd .pm button{font-family:"PixelMplus12",monospace;font-weight:700}
-.dm{display:grid;grid-template-columns:repeat(5,.16em);grid-auto-rows:.16em;gap:.03em;margin:0;flex:none}
+/* ドットの大きさは整数px(小数だとドットごとに太さがばらつく) */
+.dm{--d:3px;--g:1px;display:grid;grid-template-columns:repeat(5,var(--d));grid-auto-rows:var(--d);gap:var(--g);margin:0;flex:none}
+.cell .dm{--d:2px;--g:1px}
+html.lcd .big .dm{--d:9px;--g:2px}
+@media(orientation:landscape){html.lcd .big .dm{--d:5px;--g:1px}}
+@media(min-width:700px) and (min-height:700px){.dm{--d:4px}.cell .dm{--d:3px}html.lcd .big .dm{--d:12px;--g:3px}}
 /* ドット数字は箱の真ん中に置く(文字の行の高さに引っぱられないよう flex で中央揃え) */
 html.lcd .big,html.lcd .cell > span,html.lcd .keys button{display:flex;align-items:center;justify-content:center;gap:.1em;line-height:0}
 html.lcd .cell > span{gap:.05em}
 .dm i{background:currentColor;opacity:.07}
 .dm i.on{opacity:1}
-.cell .dm{grid-template-columns:repeat(5,.13em);grid-auto-rows:.13em;gap:.02em}
 html.lcd .side.r .keys .sel:disabled{background:color-mix(in srgb,var(--c) 45%,transparent);color:#d9e59c}
 html.lcd body{text-shadow:2px 2px 0 #17220d22}
 html.lcd .big{font-size:clamp(40px,12vw,88px);line-height:1;padding:.08em 0;color:var(--ink)}
@@ -159,7 +167,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  .big{font-size:clamp(34px,11vh,96px)}
  .turn{font-size:clamp(15px,4.5vh,26px)}
  .sub{display:none}
- .keys{grid-template-columns:repeat(5,1fr);width:clamp(200px,32vw,360px)}
+ .keys{grid-template-columns:repeat(5,1fr);width:clamp(190px,28vw,360px)}
  .keys button{height:clamp(36px,12vh,64px);min-height:36px}
  .pm{flex-direction:column;gap:6px}
  .pm button{width:clamp(64px,10vw,110px);height:clamp(36px,12vh,64px);font-size:clamp(20px,6vh,34px)}
@@ -169,7 +177,9 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  .cell{height:auto;width:100%;max-width:calc(10vh + 8px);font-size:clamp(11px,3.4vh,20px)}
  .cell.cur{transform:scale(1.2)}
  #menu{margin-top:4px;display:flex;width:auto}
- #reset{order:0}
+ #bot .side.r{padding-top:6px;padding-right:60px}
+ #tools{flex-direction:column;top:50%;transform:translateY(-50%)}
+ .ico{width:40px;height:40px;min-width:40px}
  .who .av{width:30px;height:30px;font-size:14px}
  #menu button{min-height:38px}
  #ver{left:auto;bottom:auto;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
@@ -185,12 +195,13 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div class="half" id="bot">
-  <div class="side l"><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="undo">戻す</button><button id="reset">リセット</button><button id="set">設定</button></div></div>
+  <div id="tools"><button id="undo" class="ico" aria-label="戻す" title="戻す"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="set" class="ico" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.42 9.59 L22.26 9.75 L22.26 14.25 L19.42 14.41 L18.95 15.54 L20.84 17.66 L17.66 20.84 L15.54 18.95 L14.41 19.42 L14.25 22.26 L9.75 22.26 L9.59 19.42 L8.46 18.95 L6.34 20.84 L3.16 17.66 L5.05 15.54 L4.58 14.41 L1.74 14.25 L1.74 9.75 L4.58 9.59 L5.05 8.46 L3.16 6.34 L6.34 3.16 L8.46 5.05 L9.59 4.58 L9.75 1.74 L14.25 1.74 L14.41 4.58 L15.54 5.05 L17.66 3.16 L20.84 6.34 L18.95 8.46Z M15.40 12 a3.4 3.4 0 1 0 -6.8 0 a3.4 3.4 0 1 0 6.8 0Z"/></svg></button></div>
+  <div class="side l"><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="reset">リセット</button></div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver2.9</div>
+<div id="ver">Ver3.0</div>
 <div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkh">
  <div class="box">
   <h2 id="pkh">リセット：あなたは先攻？後攻？</h2>
@@ -219,7 +230,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   <div class="seg2" role="radiogroup" aria-label="フォント"><label><input type="radio" name="font" value="" id="fn">標準</label><label class="dotl"><input type="radio" name="font" value="dot" id="fd">ドット</label><label class="lcdl"><input type="radio" name="font" value="lcd" id="fl">液晶</label></div>
   <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver2.9</div>
+  <div class="sub">デジカ メモリーカウンター Ver3.0</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
