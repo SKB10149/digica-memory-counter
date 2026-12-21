@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#111418;--panel:#1a1f26;--ink:#f2f4f7;--dim:#8a94a3;--a:#ff6a3d;--b:#2f8cff;--zero:#e8e8e8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-#root{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh}
+#root{position:fixed;inset:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 "M PLUS 1",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,14vw,96px) minmax(0,1fr);grid-template-rows:1fr 1fr;
  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
@@ -58,8 +58,8 @@ button:active{transform:scale(.96)}
 .cell.z{border-color:#888;color:var(--zero)}
 .cell.cur{color:#fff;transform:scale(1.35);border:none}
 .cell.cur.sa{background:var(--a)}.cell.cur.sb{background:var(--b)}.cell.cur.z{background:#666}
-#menu{position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);display:flex;gap:6px;z-index:3}
-#menu button{min-height:44px;padding:0 12px;font-size:14px;background:#0b0d10ee}
+#menu{display:flex;gap:8px;margin-top:10px}
+#menu button{min-height:44px;padding:0 14px;font-size:15px;background:#0b0d10}
 #dlg{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 #dlg.open{display:flex}
 #dlg .box{background:var(--panel);border-radius:18px;padding:22px;max-width:360px;width:100%;display:grid;gap:12px}
@@ -75,7 +75,7 @@ button:active{transform:scale(.96)}
  #top{grid-row:1}#bot{grid-row:3}
  .side{padding:6px 12px;gap:4px}
  .side.r{grid-column:2;flex-direction:row;gap:10px}
- .big{font-size:clamp(40px,14vh,96px)}
+ .big{font-size:clamp(34px,11vh,96px)}
  .turn{font-size:clamp(15px,4.5vh,26px)}
  .sub{display:none}
  .keys{grid-template-columns:repeat(5,1fr);width:clamp(200px,32vw,360px)}
@@ -84,11 +84,12 @@ button:active{transform:scale(.96)}
  .pm button{width:clamp(64px,10vw,110px);height:clamp(36px,12vh,64px);font-size:clamp(20px,6vh,34px)}
  .pm2{width:clamp(90px,13vw,150px)}
  .pass{height:clamp(36px,12vh,64px);min-height:36px}
- #gauge{grid-column:1;grid-row:2;grid-template-rows:none;grid-template-columns:repeat(21,minmax(0,1fr));padding:4px 150px 4px 8px}
+ #gauge{grid-column:1;grid-row:2;grid-template-rows:none;grid-template-columns:repeat(21,minmax(0,1fr));padding:4px 72px 4px 8px}
  .cell{height:auto;width:100%;max-width:calc(10vh + 8px);font-size:clamp(11px,3.4vh,20px)}
  .cell.cur{transform:scale(1.2)}
- #menu{top:auto;bottom:auto;left:auto;right:max(8px,env(safe-area-inset-right,0px));top:50%}
- #menu button{min-height:36px}
+ #menu{margin-top:4px}
+ #menu button{min-height:38px}
+ #ver{left:auto;bottom:auto;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -101,20 +102,19 @@ button:active{transform:scale(.96)}
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div class="half" id="bot">
-  <div class="side l"><div class="tn" data-tn>1ターン目</div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div></div>
+  <div class="side l"><div class="tn" data-tn>1ターン目</div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="undo">戻す</button><button id="set">設定</button></div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="menu"><button id="undo">戻す</button><button id="set">設定</button></div>
-<div id="ver">Ver1.3</div>
+<div id="ver">Ver1.4</div>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh">
  <div class="box">
   <h2 id="dlgh">新しい対戦</h2>
   <div class="sub">先攻を選ぶとメモリー0からスタートします</div>
   <div class="first"><button class="fa" id="fa">自分が先攻</button><button class="fb" id="fb">相手が先攻</button></div>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver1.3</div>
+  <div class="sub">デジカ メモリーカウンター Ver1.4</div>
   <button id="close">閉じる</button>
  </div>
 </div>
