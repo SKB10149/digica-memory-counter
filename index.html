@@ -81,8 +81,11 @@ button:active{transform:scale(.96)}
 /* 設定は真ん中の境目の上（右端）。回転させずに置く */
 #set{position:absolute;right:calc(env(safe-area-inset-right,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + (100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/2);transform:translateY(-50%);z-index:3}
 #set:active{transform:translateY(-50%) scale(.96)}
+.ur{display:flex;gap:10px;flex:none}
 .side.l .undo{width:40px;height:40px;min-width:40px;min-height:40px;flex:none}
+.side.l .undo:disabled{opacity:.3;cursor:default}
 #bot .side.l{padding-bottom:26px}
+#bot .side.r{padding-top:34px}
 .ico{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#0b0d10}
 html.lcd .ico{background:#ffffff1f}
 #menu button{min-height:44px;padding:0 12px;font-size:15px;background:#0b0d10}
@@ -187,11 +190,12 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  .side.l .undo{width:32px;height:32px;min-width:32px;min-height:32px}
  /* 横向きは高さが足りないので、リセットは数字の右に並べる */
  .side.l{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;align-content:center;column-gap:14px;row-gap:3px}
- .side.l>.undo,.side.l>.who,.side.l>.turn,.side.l>.sub{grid-column:1/3}
+ .side.l>.ur,.side.l>.who,.side.l>.turn,.side.l>.sub{grid-column:1/3}
  .side.l>.big{grid-column:1}
  #menu{grid-column:2;margin-top:0;align-self:center}
  #top .side.l>.big{grid-column:1/3}
  #bot .side.l{padding-bottom:6px}
+ #bot .side.r{padding-top:6px}
  #ver{left:auto;right:max(10px,env(safe-area-inset-right,0px))}
  .side.l .undo svg{width:20px;height:20px}
  .who .av{width:30px;height:30px;font-size:14px}
@@ -204,16 +208,16 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
 <div id="root">
 <div id="app">
  <div class="half" id="top">
-  <div class="side l"><button class="ico undo" data-undo aria-label="戻す" title="戻す"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
+  <div class="side l"><div class="ur"><button class="ico undo" data-undo aria-label="戻す" title="戻す"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="ico undo" data-redo aria-label="進む（戻したのを取り消す）" title="進む"><svg style="transform:scaleX(-1)" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">相手のメモリー</div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div class="half" id="bot">
-  <div class="side l"><button class="ico undo" data-undo aria-label="戻す" title="戻す"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="reset">リセット</button></div></div>
+  <div class="side l"><div class="ur"><button class="ico undo" data-undo aria-label="戻す" title="戻す"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="ico undo" data-redo aria-label="進む（戻したのを取り消す）" title="進む"><svg style="transform:scaleX(-1)" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="who"><span class="av" data-av></span><span class="nm" data-nm></span><span class="tn" data-tn>1ターン目</span></div><div class="turn" data-t></div><div class="big" data-n>0</div><div class="sub">自分のメモリー</div><div id="menu"><button id="reset">リセット</button></div></div>
   <div class="side r"><div class="keys"><button data-k="1" class="sel">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div><div class="pm"><button class="minus" data-d="-1" aria-label="選んだ数だけメモリーを使う">−1</button><button data-d="1" aria-label="選んだ数だけメモリーを増やす">＋1</button></div><div class="pm2"><button class="pass" data-end>ターン終了</button><button class="pass" data-pass aria-label="パス（メモリーを相手側3にする）">パス</button></div></div>
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver3.3</div>
+<div id="ver">Ver3.4</div>
 <button id="set" class="ico" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.42 9.59 L22.26 9.75 L22.26 14.25 L19.42 14.41 L18.95 15.54 L20.84 17.66 L17.66 20.84 L15.54 18.95 L14.41 19.42 L14.25 22.26 L9.75 22.26 L9.59 19.42 L8.46 18.95 L6.34 20.84 L3.16 17.66 L5.05 15.54 L4.58 14.41 L1.74 14.25 L1.74 9.75 L4.58 9.59 L5.05 8.46 L3.16 6.34 L6.34 3.16 L8.46 5.05 L9.59 4.58 L9.75 1.74 L14.25 1.74 L14.41 4.58 L15.54 5.05 L17.66 3.16 L20.84 6.34 L18.95 8.46Z M15.40 12 a3.4 3.4 0 1 0 -6.8 0 a3.4 3.4 0 1 0 6.8 0Z"/></svg></button>
 
 <div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkh">
@@ -244,7 +248,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   <div class="seg2" role="radiogroup" aria-label="フォント"><label><input type="radio" name="font" value="" id="fn">標準</label><label class="dotl"><input type="radio" name="font" value="dot" id="fd">ドット</label><label class="lcdl"><input type="radio" name="font" value="lcd" id="fl">液晶</label></div>
   <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver3.3</div>
+  <div class="sub">デジカ メモリーカウンター Ver3.4</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
@@ -254,7 +258,9 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
 {
  // m: 正=自分(下)側, 負=相手(上)側。turn: 'a'=自分, 'b'=相手
  const KEY='digica-counter-v1';
- let st={m:0,turn:'a',auto:true,tn:1}, hist=[];
+ let st={m:0,turn:'a',auto:true,tn:1}, hist=[], fut=[];
+ // 操作を記録（新しい操作をしたら「進む」の分は消える）
+ const rec=()=>{hist.push({...st});if(hist.length>100)hist.shift();fut.length=0};
  const load=d=>{if(d&&typeof d.m==='number')st={...st,...d}};
  try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -275,7 +281,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  };
  const clamp=v=>Math.max(-10,Math.min(10,v));
  function setM(v,turnOverride){
-  hist.push({...st}); if(hist.length>100)hist.shift();
+  rec();
   st.m=clamp(v);
   const was=st.turn;
   if(turnOverride)st.turn=turnOverride;
@@ -313,6 +319,8 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
    n.style.color=v<0?(who==='a'?'var(--b)':'var(--a)'):'';
    el.querySelector('.sub').textContent=v<0?'相手側にあります':'あなたのメモリー';
   }
+  for(const b of document.querySelectorAll('[data-undo]'))b.disabled=!hist.length;
+  for(const b of document.querySelectorAll('[data-redo]'))b.disabled=!fut.length;
   $('#auto').checked=st.auto;
   save();
  }
@@ -324,7 +332,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
    if(k){amt[who]=+k.dataset.k;return paintAmt(el,who)}
    const d=e.target.closest('[data-d]');
    if(d){const n=amt[who];amt[who]=1;paintAmt(el,who);return setM(st.m+sign*(+d.dataset.d)*n)}
-   if(e.target.closest('[data-end]')){hist.push({...st});const t=who==='a'?'b':'a';if(st.turn!==t)st.tn++;st.turn=t;return render()}
+   if(e.target.closest('[data-end]')){rec();const t=who==='a'?'b':'a';if(st.turn!==t)st.tn++;st.turn=t;return render()}
    if(e.target.closest('[data-pass]'))setM(-sign*3,who==='a'?'b':'a');
   });
  }
@@ -357,10 +365,10 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  // リセット: 先攻・後攻・じゃんけん・キャンセルを選ぶ
  const pk=$('#pk');
  $('#reset').onclick=()=>pk.classList.add('open');
- const pick=t=>{hist.push({...st});st.m=0;st.tn=1;st.turn=st.first=t;pk.classList.remove('open');render()};
+ const pick=t=>{rec();st.m=0;st.tn=1;st.turn=st.first=t;pk.classList.remove('open');render()};
  $('#pka').onclick=()=>pick('a'); $('#pkb').onclick=()=>pick('b'); $('#pkx').onclick=()=>pk.classList.remove('open'); $('#pkj').onclick=()=>{pk.classList.remove('open');jOpen()};
  $('#jre').onclick=jPlay; $('#jx').onclick=jClose;
- jgo.onclick=()=>{if(!jWin)return;hist.push({...st});st.m=0;st.tn=1;st.turn=st.first=jWin;jClose();render()};
+ jgo.onclick=()=>{if(!jWin)return;rec();st.m=0;st.tn=1;st.turn=st.first=jWin;jClose();render()};
  // プレイヤー設定
  const pname=$('#pname'), file=$('#file'); let target='a';
  const paintSet=()=>{pname.value=prof.name;$(prof.font==='dot'?'#fd':prof.font==='lcd'?'#fl':'#fn').checked=true;paintAv($('#ava'),prof.a,(prof.name||'自').slice(0,1));paintAv($('#avb'),prof.b,'相')};
@@ -383,11 +391,12 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  };
  // フォント切り替え(端末に保存)
  for(const r of document.querySelectorAll('input[name=font]'))r.onchange=()=>{prof.font=r.value;saveProf();const h=document.documentElement.classList;h.toggle('dot',r.value==='dot');h.toggle('lcd',r.value==='lcd');if(r.value==='lcd')window.lcdFonts();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=r.value==='lcd'?'#c4d66a':'#111418';render()};
- document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{if(hist.length){st=hist.pop();render()}});
+ document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{if(hist.length){fut.push({...st});st=hist.pop();render()}});
+ document.querySelectorAll('[data-redo]').forEach(b=>b.onclick=()=>{if(fut.length){hist.push({...st});st=fut.pop();render()}});
  const dlg=$('#dlg');
  $('#set').onclick=()=>{paintSet();dlg.classList.add('open')};
  $('#close').onclick=()=>dlg.classList.remove('open');
- const start=t=>{hist.push({...st});st.m=0;st.turn=t;st.first=t;st.tn=1;dlg.classList.remove('open');render()};
+ const start=t=>{rec();st.m=0;st.turn=t;st.first=t;st.tn=1;dlg.classList.remove('open');render()};
  $('#fa').onclick=()=>start('a'); $('#fb').onclick=()=>start('b'); $('#fj').onclick=()=>jOpen();
  $('#auto').onchange=e=>{st.auto=e.target.checked;save()};
  // オフライン対応（ホーム画面に追加したとき用）
