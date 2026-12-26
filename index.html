@@ -213,7 +213,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
  </div>
  <div id="gauge" role="group" aria-label="メモリーゲージ"></div>
 </div>
-<div id="ver">Ver3.2</div>
+<div id="ver">Ver3.3</div>
 <button id="set" class="ico" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.42 9.59 L22.26 9.75 L22.26 14.25 L19.42 14.41 L18.95 15.54 L20.84 17.66 L17.66 20.84 L15.54 18.95 L14.41 19.42 L14.25 22.26 L9.75 22.26 L9.59 19.42 L8.46 18.95 L6.34 20.84 L3.16 17.66 L5.05 15.54 L4.58 14.41 L1.74 14.25 L1.74 9.75 L4.58 9.59 L5.05 8.46 L3.16 6.34 L6.34 3.16 L8.46 5.05 L9.59 4.58 L9.75 1.74 L14.25 1.74 L14.41 4.58 L15.54 5.05 L17.66 3.16 L20.84 6.34 L18.95 8.46Z M15.40 12 a3.4 3.4 0 1 0 -6.8 0 a3.4 3.4 0 1 0 6.8 0Z"/></svg></button>
 
 <div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkh">
@@ -244,7 +244,7 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
   <div class="seg2" role="radiogroup" aria-label="フォント"><label><input type="radio" name="font" value="" id="fn">標準</label><label class="dotl"><input type="radio" name="font" value="dot" id="fd">ドット</label><label class="lcdl"><input type="radio" name="font" value="lcd" id="fl">液晶</label></div>
   <h2>ルール</h2>
   <label><input type="checkbox" id="auto" checked>メモリーが相手側に移ったら自動でターン交代</label>
-  <div class="sub">デジカ メモリーカウンター Ver3.2</div>
+  <div class="sub">デジカ メモリーカウンター Ver3.3</div>
   <a class="help" href="help.html">使い方・更新履歴</a>
   <button id="close">閉じる</button>
  </div>
@@ -304,9 +304,9 @@ html.dot .big,html.dot .hand{letter-spacing:.02em}
    el.querySelector('[data-t]').textContent=who==='a'?(st.turn==='a'?(named||'あなたのターン'):'相手のターン'):(st.turn==='b'?'あなたのターン':(named||'相手のターン'));
    el.querySelector('[data-tn]').textContent=st.tn+'ターン目';
    // ルールどおり: メモリーが相手側(マイナス)のときだけターン終了できる
-   // 自分のターンのときだけ数字・＋－・パス・ターン終了を押せる
+   // 数字と＋－はいつでも押せる（相手ターン中のカード効果などでの増減用）。パス・ターン終了は自分のターンのときだけ
    const mine=st.turn===who;
-   for(const b of el.querySelectorAll('[data-k],[data-d],[data-pass]'))b.disabled=!mine;
+   el.querySelector('[data-pass]').disabled=!mine;
    el.querySelector('[data-end]').disabled=!mine||v>=0;
    const n=el.querySelector('[data-n]');
    digi(n,String(Math.abs(v))); n.setAttribute('aria-label',String(Math.abs(v))); n.classList.toggle('zero',v===0);
